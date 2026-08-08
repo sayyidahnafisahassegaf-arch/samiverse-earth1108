@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMIVERSE // Dimension Earth-1108</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg-0:#0A0E17;
+    --bg-1:#121824;
+    --cyan:#00F0FF;
+    --magenta:#FF2A85;
+    --white:#FFFFFF;
+    --silver:#E0E6ED;
+    --font-head:'Space Grotesk', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --font-body:'Plus Jakarta Sans', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-0);
+    color:var(--silver);
+    font-family:var(--font-body);
+    overflow-x:hidden;
+    cursor:none;
+  }
+  @media (max-width:768px){ body{ cursor:auto; } }
+
+  /* ---------- custom cursor ---------- */
+  #cursor-dot, #cursor-thread{
+    position:fixed; top:0; left:0; pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+  }
+  #cursor-dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 8px var(--cyan), 0 0 16px var(--cyan);
+    transition:transform .12s ease;
+  }
+  #cursor-thread{
+    width:28px; height:28px; border-radius:50%;
+    border:1px solid var(--magenta);
+    opacity:.6;
+    transition:transform .25s cubic-bezier(.2,.9,.3,1), opacity .2s;
+  }
+  @media (max-width:768px){ #cursor-dot, #cursor-thread{ display:none; } }
+
+  /* ---------- spider-thread grid ---------- */
+  .thread-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,240,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,42,133,0.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    pointer-events:none;
+  }
+
+  section{ position:relative; width:100%; scroll-margin-top:88px; }
+  #portal{ min-height:100vh; }
+  section:not(#portal){ min-height:auto; }
+
+  h1,h2,h3,h4,.font-head{ font-family:var(--font-head); letter-spacing:-0.01em; }
+  .font-mono{ font-family:var(--font-mono); }
+  .text-cyan{ color:var(--cyan); }
+  .text-magenta{ color:var(--magenta); }
+  .glow-cyan{ text-shadow:0 0 10px rgba(0,240,255,.7), 0 0 30px rgba(0,240,255,.35); }
+  .glow-magenta{ text-shadow:0 0 10px rgba(255,42,133,.7), 0 0 30px rgba(255,42,133,.35); }
+
+  .glass{
+    background:rgba(18,24,36,0.55);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(0,240,255,0.25);
+    box-shadow:0 0 0 1px rgba(255,42,133,0.08), 0 20px 60px -20px rgba(0,0,0,.6);
+    border-radius:18px;
+  }
+  .glass-magenta{ border-color:rgba(255,42,133,0.35); }
+
+  /* ---------- buttons ---------- */
+  .btn-neon{
+    font-family:var(--font-mono);
+    font-weight:600; letter-spacing:.06em;
+    padding:14px 30px; border-radius:999px;
+    background:transparent;
+    color:var(--cyan);
+    border:1px solid var(--cyan);
+    box-shadow:0 0 12px rgba(0,240,255,.35), inset 0 0 12px rgba(0,240,255,.05);
+    cursor:pointer;
+    transition:all .25s ease;
+    position:relative; overflow:hidden;
+  }
+  .btn-neon:hover{
+    color:var(--bg-0);
+    background:var(--cyan);
+    box-shadow:0 0 30px rgba(0,240,255,.8);
+    transform:translateY(-2px);
+  }
+  .btn-neon.magenta{ color:var(--magenta); border-color:var(--magenta); box-shadow:0 0 12px rgba(255,42,133,.35);}
+  .btn-neon.magenta:hover{ background:var(--magenta); color:var(--bg-0); box-shadow:0 0 30px rgba(255,42,133,.8); }
+
+  /* ---------- glitch text ---------- */
+  .glitch{ position:relative; display:inline-block; }
+  .glitch::before, .glitch::after{
+    content:attr(data-text);
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    overflow:hidden; opacity:.85;
+  }
+  .glitch::before{ color:var(--cyan); clip-path:inset(0 0 55% 0); animation:glitchTop 3.5s infinite linear alternate-reverse; }
+  .glitch::after{ color:var(--magenta); clip-path:inset(55% 0 0 0); animation:glitchBot 2.6s infinite linear alternate-reverse; }
+  @keyframes glitchTop{
+    0%{transform:translate(0,0);} 20%{transform:translate(-2px,-1px);} 40%{transform:translate(2px,1px);}
+    60%{transform:translate(-1px,1px);} 80%{transform:translate(1px,-1px);} 100%{transform:translate(0,0);}
+  }
+  @keyframes glitchBot{
+    0%{transform:translate(0,0);} 25%{transform:translate(2px,1px);} 50%{transform:translate(-2px,-1px);}
+    75%{transform:translate(1px,-2px);} 100%{transform:translate(0,0);}
+  }
+
+  .fade-section{ opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease; }
+  .fade-section.in{ opacity:1; transform:translateY(0); }
+
+  .hidden-phase{ display:none; }
+
+  /* ---------- system badge ---------- */
+  .earth-badge{
+    position:fixed; top:16px; left:16px; z-index:9950;
+    font-family:var(--font-mono); font-size:10px; letter-spacing:.2em;
+    color:var(--cyan); opacity:.75;
+  }
+  @media (max-width:768px){ .earth-badge{ display:none; } }
+
+  /* ---------- sticky navbar (unlocked after PIN) ---------- */
+  .sitenav{
+    position:fixed; top:0; left:0; right:0; z-index:9990;
+    display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;
+    padding:12px 16px;
+    background:rgba(10,14,23,.78);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(0,240,255,.28);
+    box-shadow:0 10px 40px -10px rgba(0,0,0,.7);
+    transform:translateY(-130%);
+    transition:transform .6s cubic-bezier(.2,.9,.3,1);
+  }
+  .sitenav.show{ transform:translateY(0); }
+  .sitenav a{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:.05em;
+    color:var(--silver); text-decoration:none;
+    padding:8px 16px; border-radius:999px; border:1px solid transparent;
+    transition:all .2s ease;
+  }
+  .sitenav a:hover{ border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 12px rgba(0,240,255,.4); }
+  .sitenav .badge{
+    font-family:var(--font-mono); font-size:9px; letter-spacing:.1em; color:var(--magenta);
+    border:1px solid var(--magenta); padding:5px 10px; border-radius:999px; margin-left:6px;
+    box-shadow:0 0 10px rgba(255,42,133,.35);
+  }
+
+  /* ---------- portal ---------- */
+  #portal{ display:flex; align-items:center; justify-content:center; text-align:center; }
+  .portal-ring{
+    position:absolute; width:600px; height:600px; border-radius:50%;
+    border:1px solid rgba(0,240,255,.2);
+    animation:spinSlow 40s linear infinite;
+  }
+  .portal-ring.two{ width:440px; height:440px; border-color:rgba(255,42,133,.18); animation-duration:30s; animation-direction:reverse; }
+  @keyframes spinSlow{ to{ transform:rotate(360deg); } }
+
+  /* ---------- video HUD ---------- */
+  .hud-frame{
+    border:1px solid rgba(0,240,255,.4);
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(0,240,255,.15);
+    overflow:hidden;
+  }
+  .art-canvas{
+    width:100%; aspect-ratio:16/9;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,42,133,.35), transparent 55%),
+      radial-gradient(circle at 70% 65%, rgba(0,240,255,.35), transparent 55%),
+      var(--bg-1);
+    position:relative;
+  }
+  .scan-line{
+    position:absolute; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation:scan 3.2s linear infinite;
+    opacity:.7;
+  }
+  @keyframes scan{ 0%{ top:0; } 100%{ top:100%; } }
+  .hud-badge{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.05em;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .dot-live{
+    width:7px; height:7px; border-radius:50%; background:var(--magenta);
+    box-shadow:0 0 8px var(--magenta);
+    animation:dotBlink 1.4s ease-in-out infinite;
+  }
+  @keyframes dotBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+
+  /* ---------- slider ---------- */
+  .perfection-slider{
+    -webkit-appearance:none; width:100%; height:6px; border-radius:999px;
+    background:linear-gradient(90deg,var(--magenta),var(--cyan));
+    outline:none;
+  }
+  .perfection-slider::-webkit-slider-thumb{
+    -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+    background:var(--white); border:3px solid var(--cyan);
+    box-shadow:0 0 14px var(--cyan); cursor:pointer;
+  }
+  .perfection-slider::-moz-range-thumb{
+    width:22px; height:22px; border-radius:50%; background:var(--white);
+    border:3px solid var(--cyan); box-shadow:0 0 14px var(--cyan); cursor:pointer;
+  }
+
+  /* toast */
+  #toast{
+    position:fixed; bottom:28px; left:50%; transform:translate(-50%,140%);
+    font-family:var(--font-mono); font-size:13px;
+    background:rgba(18,24,36,.9); border:1px solid var(--magenta);
+    color:var(--silver); padding:12px 20px; border-radius:10px;
+    box-shadow:0 0 24px rgba(255,42,133,.4);
+    transition:transform .4s cubic-bezier(.2,.9,.3,1);
+    z-index:9998; max-width:90vw; text-align:center;
+  }
+  #toast.show{ transform:translate(-50%,0); }
+
+  /* matrix heatmap */
+  .heat-cell{
+    font-family:var(--font-mono); font-size:12px; text-align:center;
+    padding:10px 4px; border-radius:8px;
+    border:1px solid rgba(0,240,255,.15);
+  }
+
+  /* ---------- heartbeat ECG widget ---------- */
+  .ecg-wrap{
+    position:relative; width:100%; border-radius:14px; overflow:hidden;
+    background:rgba(10,14,23,.6); border:1px solid rgba(0,240,255,.2);
+  }
+  .ecg-wrap svg{ width:100%; height:auto; display:block; }
+  #ecgSpike{ filter:drop-shadow(0 0 6px rgba(255,42,133,.75)); }
+  #ecgCalm{ filter:drop-shadow(0 0 4px rgba(0,240,255,.5)); }
+  .ecg-heart{
+    position:absolute; top:6%; left:80%; transform:translate(-50%,-50%);
+    font-size:24px; color:var(--magenta);
+    text-shadow:0 0 10px var(--magenta), 0 0 26px var(--magenta);
+    animation:heartPulse 1s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes heartPulse{
+    0%,100%{ transform:translate(-50%,-50%) scale(1); opacity:.85; }
+    50%{ transform:translate(-50%,-50%) scale(1.4); opacity:1; }
+  }
+  .ecg-scan{
+    position:absolute; top:0; bottom:0; width:2px; left:0%;
+    background:linear-gradient(180deg, transparent, var(--cyan), transparent);
+    animation:ecgScan 4.5s linear infinite;
+    opacity:.85;
+  }
+  @keyframes ecgScan{ 0%{ left:0%; } 100%{ left:100%; } }
+
+  /* ---------- spider-radar chart ---------- */
+  .radar-wrap{
+    position:relative; width:100%; max-width:480px; margin:0 auto;
+    aspect-ratio:1/1;
+  }
+  .radar-wrap svg{ width:100%; height:100%; overflow:visible; display:block; }
+  .radar-rotor{ transform-origin:250px 250px; animation:radarSpin 26s linear infinite; }
+  .radar-wrap.paused .radar-rotor{ animation-play-state:paused; }
+  @keyframes radarSpin{ to{ transform:rotate(360deg); } }
+
+  .radar-spotlight{
+    position:absolute; top:-8%; left:50%; width:44%; height:44%;
+    transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(255,42,133,.55), rgba(0,240,255,.28) 55%, transparent 75%);
+    filter:blur(8px);
+    border-radius:50%;
+    animation:spotlightPulse 3.4s ease-in-out infinite;
+    pointer-events:none;
+    mix-blend-mode:screen;
+    z-index:2;
+  }
+  @keyframes spotlightPulse{
+    0%,100%{ transform:translateX(-50%) scale(1); opacity:.55; }
+    50%{ transform:translateX(-50%) scale(1.2); opacity:.9; }
+  }
+  .radar-wrap.paused .radar-spotlight{ animation-play-state:paused; }
+
+  .radar-label-wrap{ position:absolute; inset:0; pointer-events:none; z-index:3; }
+  .radar-label{
+    position:absolute; transform:translate(-50%,-50%);
+    font-family:var(--font-mono); font-size:10.5px; line-height:1.3; text-align:center;
+    color:var(--silver); cursor:pointer; user-select:none; pointer-events:auto;
+    padding:6px 9px; border-radius:9px; width:110px;
+    background:rgba(18,24,36,.68); border:1px solid rgba(0,240,255,.25);
+    transition:all .25s ease;
+  }
+  .radar-label .val{ display:block; color:var(--cyan); font-weight:700; font-size:13px; margin-top:2px; }
+  .radar-label:hover, .radar-label.active{
+    color:var(--white); border-color:var(--magenta);
+    box-shadow:0 0 16px rgba(255,42,133,.55);
+    transform:translate(-50%,-50%) scale(1.12);
+  }
+  .radar-label:hover .val, .radar-label.active .val{ color:var(--white); }
+
+  .radar-tooltip{
+    position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%);
+    width:180px; font-family:var(--font-body); font-size:11px; line-height:1.45;
+    background:rgba(10,14,23,.96); border:1px solid var(--magenta); border-radius:10px;
+    padding:10px 12px; color:var(--silver); opacity:0; pointer-events:none;
+    transition:opacity .2s ease; box-shadow:0 10px 30px rgba(0,0,0,.55); z-index:6;
+  }
+  .radar-label:hover .radar-tooltip, .radar-label.active .radar-tooltip{ opacity:1; }
+
+  /* ---------- spider-web network graph (constellation map) ---------- */
+  .web-network{
+    position:relative; width:100%; padding:30px 6px 10px;
+  }
+  .web-grid{
+    position:relative; display:grid; grid-template-columns:repeat(2,1fr);
+    gap:28px 28px; z-index:2;
+  }
+  @media (max-width:640px){ .web-grid{ grid-template-columns:1fr; } }
+  .web-lines{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+  .web-lines line{
+    stroke:rgba(0,240,255,.22); stroke-width:1.4; transition:stroke .3s ease, stroke-width .3s ease, opacity .3s ease;
+  }
+  .web-lines line.spark{
+    stroke:var(--magenta); stroke-width:2.4; opacity:1;
+    filter:drop-shadow(0 0 6px rgba(255,42,133,.9));
+    animation:webSparkFlow .7s linear;
+  }
+  @keyframes webSparkFlow{
+    0%{ stroke-dasharray:6 14; stroke-dashoffset:0; }
+    100%{ stroke-dasharray:6 14; stroke-dashoffset:-120; }
+  }
+  .web-node{
+    position:relative; z-index:2; cursor:pointer; user-select:none;
+    padding:18px 16px; border-radius:14px;
+    background:rgba(18,24,36,.66);
+    border:1px solid rgba(0,240,255,.28);
+    transition:all .25s ease;
+    text-align:center;
+  }
+  .web-node .node-tag{
+    font-family:var(--font-mono); font-size:9.5px; letter-spacing:.15em; color:var(--cyan); opacity:.75;
+  }
+  .web-node .node-name{
+    font-family:var(--font-head); font-size:14px; color:var(--white); margin-top:6px;
+  }
+  .web-node-dot{
+    width:9px; height:9px; border-radius:50%; margin:0 auto 8px;
+    background:var(--cyan); box-shadow:0 0 10px var(--cyan);
+    transition:all .25s ease;
+  }
+  .web-node:hover, .web-node.active{
+    border-color:var(--magenta);
+    box-shadow:0 0 22px rgba(255,42,133,.4);
+    transform:translateY(-3px);
+  }
+  .web-node.active .web-node-dot, .web-node:hover .web-node-dot{
+    background:var(--magenta); box-shadow:0 0 14px var(--magenta); transform:scale(1.3);
+  }
+  .web-display{
+    margin-top:22px; padding:16px 20px; border-radius:12px;
+    background:rgba(10,14,23,.7); border:1px solid rgba(255,42,133,.3);
+    font-family:var(--font-mono); font-size:12.5px; line-height:1.6; color:var(--silver);
+    min-height:52px; display:flex; align-items:center;
+    transition:opacity .2s ease;
+  }
+  .web-display .tag{ color:var(--magenta); margin-right:8px; }
+
+  /* quiz option D dodge */
+  #optD{ transition:transform .15s ease-out; }
+
+  /* lock / gallery */
+  .lock-icon{
+    width:56px; height:56px; margin:0 auto 18px;
+    border:1px solid var(--cyan); border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 20px rgba(0,240,255,.3);
+  }
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(5,7,12,.75);
+    backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    z-index:9997; opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .modal-overlay.show{ opacity:1; pointer-events:auto; }
+
+  .gallery-card{ position:relative; overflow:hidden; border-radius:16px; cursor:zoom-in; }
+  .gallery-art{
+    width:100%; aspect-ratio:3/4;
+    background:
+      radial-gradient(circle at 25% 20%, rgba(255,42,133,.5), transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(0,240,255,.5), transparent 55%),
+      linear-gradient(135deg, #1a2233, #0a0e17);
+    transition:transform .5s ease, filter .4s ease;
+  }
+  .gallery-card:hover .gallery-art{ transform:scale(1.12); }
+  .gallery-art.lineart{ filter:grayscale(1) contrast(2) invert(1); }
+  .swatch{ width:26px; height:26px; border-radius:6px; border:1px solid rgba(255,255,255,.2); }
+
+  /* formula */
+  .frac{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 4px; }
+  .frac .num, .frac .den{ padding:0 4px; }
+  .frac .num{ border-bottom:1px solid var(--silver); }
+
+  ::selection{ background:var(--magenta); color:var(--bg-0); }
+
+  .divider{ height:1px; width:100%; background:linear-gradient(90deg, transparent, rgba(0,240,255,.35), transparent); }
+
+  /* ---------- pin terminal ---------- */
+  .pin-input{
+    font-family:var(--font-mono); font-size:28px; letter-spacing:.5em; text-align:center;
+    background:transparent; border:none; border-bottom:2px solid var(--cyan);
+    color:var(--white); width:100%; max-width:220px; padding:10px 0; outline:none;
+  }
+  .pin-input.error{ border-color:var(--magenta); animation:shake .4s ease; }
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); } 25%{ transform:translateX(-8px); } 75%{ transform:translateX(8px); }
+  }
+  .birthday-msg{ display:none; }
+  .birthday-msg.show{ display:block; animation:fadeUp .8s ease; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+  .letter-body{
+    font-family:var(--font-body); font-size:14px; line-height:1.8; text-align:justify;
+    color:var(--silver); white-space:pre-wrap;
+  }
+
+  /* glitch screen overlay on correct pin (silent, visual only) */
+  .glitch-overlay{
+    position:fixed; inset:0; z-index:9996; pointer-events:none; opacity:0;
+    background:repeating-linear-gradient(0deg, rgba(0,240,255,.09) 0 2px, transparent 2px 4px);
+    mix-blend-mode:screen;
+  }
+  .glitch-overlay.run{ animation:glitchRun .6s steps(2,end) 4; }
+  @keyframes glitchRun{
+    0%{ opacity:0; transform:translate(0,0); }
+    10%{ opacity:.9; transform:translate(-6px,2px); }
+    30%{ opacity:.6; transform:translate(6px,-2px); }
+    50%{ opacity:.9; transform:translate(-4px,4px); }
+    70%{ opacity:.5; transform:translate(4px,-4px); }
+    100%{ opacity:0; transform:translate(0,0); }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor-thread"></div>
+<div id="cursor-dot"></div>
+<div id="glitchOverlay" class="glitch-overlay"></div>
+
+<div class="earth-badge">SAMIVERSE // DIMENSION EARTH-1108</div>
+
+<nav id="siteNav" class="sitenav">
+  <a href="#portal">🏠 Home</a>
+  <a href="#datalab">📊 Data Lab</a>
+  <a href="#galleryPhase">🎨 Gallery</a>
+  <a href="#vault">🔓 Secret Vault</a>
+  <span class="badge">EARTH-1108 UNLOCKED</span>
+</nav>
+
+<!-- =============== PHASE 01 : THE PORTAL ENTRY =============== -->
+<section id="portal">
+  <div class="thread-grid"></div>
+  <div class="portal-ring" style="top:50%;left:50%;margin-left:-300px;margin-top:-300px;"></div>
+  <div class="portal-ring two" style="top:50%;left:50%;margin-left:-220px;margin-top:-220px;"></div>
+
+  <div class="relative z-10 px-6">
+    <p class="font-mono text-xs md:text-sm text-cyan tracking-[0.3em] mb-6">EARTH-1108 SPECIFICATION · DIMENSIONAL COORDINATES LOCKED</p>
+    <h1 class="glitch font-head text-4xl md:text-7xl font-bold text-white glow-cyan" data-text="WELCOME TO SAMIVERSE - EARTH 1108" style="line-height:1.08;">
+      WELCOME TO SAMIVERSE - EARTH 1108
+    </h1>
+    <p class="font-mono text-sm md:text-base text-magenta glow-magenta mt-6 tracking-widest">
+      Initializing Dimensional Coordinates. Bridging Data & Visual Art.
+    </p>
+    <button id="enterBtn" class="btn-neon mt-10">[ ENTER DIMENSION ]</button>
+  </div>
+</section>
+
+<!-- =============== PHASE 02 : THE CREATION PROCESS =============== -->
+<section id="video" class="hidden-phase items-center justify-center py-16 px-6">
+  <div class="thread-grid"></div>
+  <div class="fade-section relative z-10 max-w-4xl mx-auto w-full">
+    <p class="font-mono text-xs text-cyan tracking-[0.3em] mb-3">SAMIVERSE // DIMENSION EARTH-1108 · PHASE 02 · THE CREATION PROCESS</p>
+    <h2 class="font-head text-3xl md:text-5xl font-bold text-white mb-8">Watch it come together</h2>
+
+    <div class="hud-frame relative">
+      <div class="art-canvas flex items-center justify-center">
+        <div class="scan-line"></div>
+        <p class="font-mono text-xs text-silver opacity-60 px-4 text-center">
+          The speedpaint recording auto-plays here. Drop in your timelapse file to replace this placeholder.
+        </p>
+      </div>
+      <div class="flex items-center justify-between px-4 py-3" style="background:rgba(10,14,23,.8);">
+        <span class="hud-badge text-magenta"><span class="dot-live"></span>AUTO-PLAYING</span>
+        <span class="hud-badge text-cyan">🔇 MUTED</span>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <button id="toLabBtn" class="btn-neon magenta">[ PROCEED TO DATA LAB ]</button>
+    </div>
+  </div>
+</section>
+
+<!-- =============== PHASE 03 : THE DATA & ANALYTICS LAB =============== -->
+<section id="datalab" class="hidden-phase py-16 px-6">
+  <div class="thread-grid"></div>
+  <div class="fade-section relative z-10 max-w-5xl mx-auto">
+    <p class="font-mono text-xs text-cyan tracking-[0.3em] mb-3">SAMIVERSE // DIMENSION EARTH-1108 · PHASE 03 · DATA LAB</p>
+    <h2 class="font-head text-3xl md:text-5xl font-bold text-white mb-2">SAMI × SAY // CANON EVENT DUO</h2>
+    <p class="text-silver opacity-70 mb-10">An analytical breakdown of two unique variables across dimensions.</p>
+
+    <!-- Widget 1: Impossible Slider -->
+    <div class="glass p-6 md:p-8 mb-8">
+      <h3 class="font-head text-xl text-white mb-1">Sami's Quality Index</h3>
+      <p class="font-mono text-xs text-cyan mb-6">Try dragging it down. See what happens.</p>
+      <input id="perfSlider" type="range" min="0" max="100" value="100" class="perfection-slider">
+      <div class="flex justify-between font-mono text-xs mt-3 opacity-70">
+        <span>0%</span>
+        <span id="perfVal" class="text-white font-bold text-base">100%</span>
+        <span>100%</span>
+      </div>
+    </div>
+
+    <!-- Widget 2: Live Heartbeat Chart -->
+    <div class="glass p-6 md:p-8 mb-8">
+      <h3 class="font-head text-xl text-white mb-1">Heartbeat Sync Monitor</h3>
+      <p class="font-mono text-xs text-cyan mb-6">Live pulse comparison, real-time.</p>
+
+      <div class="ecg-wrap">
+        <svg id="ecgSvg" viewBox="0 0 800 220" preserveAspectRatio="none">
+          <line x1="400" y1="0" x2="400" y2="220" stroke="rgba(255,255,255,.12)" stroke-dasharray="4 6"/>
+          <path id="ecgCalm" d="M0,112 L40,112 L60,106 L80,116 L100,111 L140,113 L180,109 L220,114 L260,111 L300,112 L340,110 L400,112" fill="none" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="ecgSpike" d="M400,112 L428,112 L438,94 L448,150 L458,22 L468,172 L478,100 L490,112 L520,112 L540,107 L560,117 L590,112 L610,112 L620,92 L630,150 L640,20 L650,172 L660,100 L672,112 L700,112 L720,109 L742,115 L780,112 L800,112" fill="none" stroke="#FF2A85" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div id="ecgHeart" class="ecg-heart">♥</div>
+        <div class="ecg-scan"></div>
+      </div>
+
+      <div class="flex justify-between font-mono text-[11px] mt-3 opacity-80">
+        <span>😌 Before talking to Sami</span>
+        <span class="text-magenta">💓 While talking to Sami</span>
+      </div>
+      <p class="text-silver opacity-80 text-sm mt-4 leading-relaxed">
+        Cardiovascular Rate Analysis: Standard pulse baseline under normal conditions, with significant frequency spikes detected during interaction with Variable Sami.
+      </p>
+    </div>
+
+    <!-- Widget 3: Spider-Radar Chart -->
+    <div class="glass glass-magenta p-6 md:p-10 mb-8">
+      <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+        <h3 class="font-head text-xl text-white">Canon Synergy Matrix</h3>
+        <span class="font-mono text-[10px] text-magenta border border-current rounded-full px-3 py-1">SPIDER-RADAR HUD</span>
+      </div>
+      <p class="font-mono text-xs text-cyan mb-6">Hover or tap the chart to pause &amp; read the details.</p>
+
+      <div id="radarWrap" class="radar-wrap">
+        <div class="radar-spotlight"></div>
+        <svg id="radarSvg" viewBox="0 0 500 500">
+          <g id="radarRotor" class="radar-rotor"></g>
+        </svg>
+        <div id="radarLabels" class="radar-label-wrap"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mt-10 font-mono">
+        <div class="heat-cell" style="background:rgba(0,240,255,.18);">Pearson<br><span id="pearsonVal" class="text-cyan text-base font-bold">0.99</span></div>
+        <div class="heat-cell" style="background:rgba(255,42,133,.18);">Spearman<br><span id="spearmanVal" class="text-magenta text-base font-bold">0.99</span></div>
+        <div class="heat-cell" style="background:rgba(0,240,255,.12);">Bayesian<br><span id="bayesVal" class="text-cyan text-base font-bold">1.00</span></div>
+      </div>
+      <div class="text-center mt-6">
+        <button id="recalcBtn" class="btn-neon" style="font-size:12px;padding:10px 22px;">[ RE-SCAN SYNERGY ]</button>
+      </div>
+      <p class="font-mono text-xs opacity-60 mt-4 text-center">Data never lies. Don't even try to argue with statistics 😉</p>
+    </div>
+
+    <!-- Widget 4: Spider-Web Network Graph -->
+    <div class="glass p-6 md:p-8 mb-8">
+      <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+        <h3 class="font-head text-xl text-white">[ DIMENSIONAL SYNERGY NETWORK ]</h3>
+        <span class="font-mono text-[10px] text-cyan border border-current rounded-full px-3 py-1">CONSTELLATION MAP</span>
+      </div>
+      <p class="font-mono text-xs text-cyan mb-6">Click or hover any node to trace the connection.</p>
+
+      <div class="web-network">
+        <svg class="web-lines" id="webLines"></svg>
+        <div class="web-grid" id="webGrid">
+          <div class="web-node" data-node="0">
+            <div class="web-node-dot"></div>
+            <div class="node-tag">NODE 01</div>
+            <div class="node-name">Aesthetic Resonance</div>
+          </div>
+          <div class="web-node" data-node="1">
+            <div class="web-node-dot"></div>
+            <div class="node-tag">NODE 02</div>
+            <div class="node-name">Intellectual Wavelength</div>
+          </div>
+          <div class="web-node" data-node="2">
+            <div class="web-node-dot"></div>
+            <div class="node-tag">NODE 03</div>
+            <div class="node-name">Emotional Safe-Zone</div>
+          </div>
+          <div class="web-node" data-node="3">
+            <div class="web-node-dot"></div>
+            <div class="node-tag">NODE 04</div>
+            <div class="node-name">Chaos &amp; Banter Ratio</div>
+          </div>
+        </div>
+        <div id="webDisplay" class="web-display">
+          <span class="tag">&gt;</span><span id="webDisplayText">Select a node to view its data readout.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Widget 5: Evasive Quiz -->
+    <div class="glass p-6 md:p-8">
+      <h3 class="font-head text-xl text-white mb-6">How perfect is Sami according to the Samiverse Algorithm?</h3>
+      <div id="quizGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 relative">
+        <button class="btn-neon quiz-opt" style="text-align:left;">A. Extremely Perfect</button>
+        <button class="btn-neon magenta quiz-opt" style="text-align:left;">B. Unreasonably Perfect</button>
+        <button class="btn-neon quiz-opt" style="text-align:left;">C. All of Above</button>
+        <button id="optD" class="btn-neon magenta quiz-opt" style="text-align:left; position:relative;">D. Needs Improvement</button>
+      </div>
+      <p id="quizResult" class="font-mono text-xs text-cyan mt-6 opacity-0 transition-opacity"></p>
+    </div>
+  </div>
+</section>
+
+<!-- =============== PHASE 04 : THE FINAL REVEAL (ART GALLERY) =============== -->
+<section id="galleryPhase" class="hidden-phase py-16 px-6">
+  <div class="thread-grid"></div>
+  <div class="fade-section relative z-10 max-w-5xl mx-auto text-center">
+
+    <div id="lockView">
+      <p class="font-mono text-xs text-cyan tracking-[0.3em] mb-6">SAMIVERSE // DIMENSION EARTH-1108 · PHASE 04 · LOCKED GALLERY</p>
+      <div class="lock-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h2 class="font-head text-2xl md:text-4xl font-bold text-white mb-3">Data verified. Ready to reveal the main visual artwork?</h2>
+      <button id="unlockBtn" class="btn-neon magenta">[ UNLOCK ART GALLERY ]</button>
+    </div>
+
+    <div id="galleryView" class="hidden-phase text-left">
+      <p class="font-mono text-xs text-cyan tracking-[0.3em] mb-3 text-center">PHASE 04 · GALLERY UNLOCKED</p>
+      <h2 class="font-head text-3xl md:text-5xl font-bold text-white mb-10 text-center">The Visual Masterpiece</h2>
+
+      <div class="flex justify-center mb-10">
+        <button id="linearToggle" class="btn-neon" style="font-size:12px;padding:10px 22px;">[ TOGGLE LINEART ]</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="galleryGrid">
+        <!-- gallery cards injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- confirmation modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="glass glass-magenta p-8 max-w-md mx-4 text-center">
+    <p class="font-mono text-xs text-magenta tracking-widest mb-3">⚠ SYSTEM WARNING</p>
+    <h3 class="font-head text-xl text-white mb-6">WARNING: Visual precision exceeds standard limits. Are your eyes prepared?</h3>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button id="readyBtn" class="btn-neon">Ready!</button>
+      <button id="notReadyBtn" class="btn-neon magenta">Not ready...</button>
+    </div>
+    <p id="modalNote" class="font-mono text-xs text-cyan mt-5 opacity-0 transition-opacity"></p>
+  </div>
+</div>
+
+<!-- =============== PHASE 05 : TERMINAL VAULT =============== -->
+<section id="vault" class="hidden-phase py-16 px-6">
+  <div class="thread-grid"></div>
+  <div class="fade-section relative z-10 max-w-3xl mx-auto">
+    <div class="divider mb-10"></div>
+    <p class="font-mono text-xs text-cyan tracking-[0.3em] mb-6 text-center">SAMIVERSE // DIMENSION EARTH-1108 · PHASE 05</p>
+
+    <div class="glass p-6 md:p-8 text-center mb-8">
+      <h3 class="font-head text-lg text-white tracking-[0.15em] mb-6">[ SYSTEM LOG // ENCRYPTED DATA VAULT ]</h3>
+      <p class="font-mono text-lg md:text-2xl text-white mb-6">
+        P(A|B) =
+        <span class="frac">
+          <span class="num">P(B|A) · P(A)</span>
+          <span class="den">P(B)</span>
+        </span>
+      </p>
+      <p class="text-silver opacity-80 leading-relaxed text-sm text-left md:text-center">
+        Probability Analysis: Initial chances of creating a perfect outcome were near zero. But with Variable B (Sami) as a fixed condition, posterior probability converges directly to 1.00. This system exists because of you.
+      </p>
+    </div>
+
+    <div id="pinTerminal" class="glass glass-magenta p-6 md:p-8 text-center">
+      <p class="font-mono text-xs text-magenta tracking-[0.3em] mb-4">[ ENTER PIN CODE ]</p>
+      <input id="pinInput" class="pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+        <button id="pinSubmit" class="btn-neon magenta" style="font-size:12px;padding:10px 26px;">[ ACCESS ]</button>
+        <button id="pinHintBtn" class="btn-neon" style="font-size:12px;padding:10px 26px;">[ HINT ]</button>
+      </div>
+      <p id="pinHint" class="font-mono text-xs text-cyan mt-5 opacity-0 transition-opacity">
+        Clue: The special 4-digit birth date &amp; month of the primary variable (DDMM/1108).
+      </p>
+
+      <div id="birthdayMsg" class="birthday-msg mt-10 pt-8" style="border-top:1px solid rgba(0,240,255,.2);">
+        <p class="font-mono text-xs text-cyan tracking-[0.3em] mb-6 text-center">DECRYPTION SUCCESSFUL · ACCESS GRANTED</p>
+        <h2 class="font-head text-3xl md:text-5xl font-bold text-white glow-cyan text-center mb-8">🎂 Happy Birthday, Sami!</h2>
+        <div class="letter-body">Happy birthday samek bwek!!! CIEEEE yang ultah, eheq yang ke 18 nih ye. Wah udah legal dia gais, udah gabisa ejek bocil lagi :v Btw gimana websitenya mik? aduh ini first time abiez buat website, semoga ga error and semoga kamu suka yaaaa. Mungkin disaat aku kirim ini atau kamu buka website ini, kamu lagi di masa sibuk-sibuknya and capek ospek gasih mik? ahshshs I made this untuk selebrasi bertambahnya usia kamu and maybe this is just how i could express myself and show how i'm so grateful bisa mengenal orang seperti kamu. Sumpah alay banget, aku ga cocok banget make kata-kata lebay kayak gitu. Oh iya and why spiderman? Bruh i love spiderman so much walaupun ga sefanatik ke doy wkwkwk, i don't know exactly why tapi setiap ngeliat spiderman, it reminds me of you. Especially when you replied my story yang lego spiderman and spidergwen hshshhs so cute. Yeak alasan simple itulah yang menjadi alasan lahirnya website ini miiik cihuyyy coba perhatiin warnanya hahaha kombinasi spiderman and spidergwen :O Aku juga pengen nunjukin keindahan statistika, walaupun emang bikin puyeng but look at those graph, isn't it cute?! Gweh keren gasih mik? aduh jelas wkwkkw canda ya, tapi emang keren bwek :b Once again, happy birthday mik. Wish you all the best! Terima kasih udah selalu mau aku recokin and jadi someone to lay on WKWKKW OKE SEKIAN, CRINGE SUMPIL but okiee enjoy your birthday mik and semangat ya ospeknya! from sayyidah sie paling gemash :3</div>
+        <p class="font-mono text-xs text-magenta mt-8 text-center">[ NAVIGATION UNLOCKED — EXPLORE SAMIVERSE ANYTIME ]</p>
+      </div>
+    </div>
+
+    <div class="divider my-10"></div>
+
+    <p class="font-mono text-xs text-center opacity-50">
+      Website is a proof of Null Hypothesis (H₀). To reject H₀, calculate the p-value of the effort behind it. Good luck.
+    </p>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+/* ---------------- custom cursor ---------------- */
+const dot = document.getElementById('cursor-dot');
+const thread = document.getElementById('cursor-thread');
+let mx=0, my=0, tx=0, ty=0;
+window.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  dot.style.left = mx+'px'; dot.style.top = my+'px';
+});
+function rafThread(){
+  tx += (mx-tx)*0.15; ty += (my-ty)*0.15;
+  thread.style.left = tx+'px'; thread.style.top = ty+'px';
+  requestAnimationFrame(rafThread);
+}
+rafThread();
+
+/* ---------------- toast ---------------- */
+function showToast(msg, ms=2600){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(()=> t.classList.remove('show'), ms);
+}
+
+/* ---------------- phase navigation ---------------- */
+function revealPhase(id){
+  const el = document.getElementById(id);
+  el.classList.remove('hidden-phase');
+  el.style.display = 'flex';
+  el.style.flexDirection = 'column';
+  requestAnimationFrame(()=>{
+    const inner = el.querySelector('.fade-section');
+    if(inner) inner.classList.add('in');
+    /* force the spider-web network to redraw instantly the moment its
+       phase is unhidden, since it may have rendered at zero-size while hidden */
+    if(typeof window.__redrawWebNetwork === 'function'){
+      window.__redrawWebNetwork();
+      requestAnimationFrame(window.__redrawWebNetwork);
+    }
+  });
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('enterBtn').addEventListener('click', ()=>{
+  document.body.style.transition = 'filter .4s ease';
+  document.body.style.filter = 'brightness(3) contrast(1.5)';
+  setTimeout(()=>{
+    document.body.style.filter = 'none';
+    revealPhase('video');
+  }, 220);
+});
+
+document.getElementById('toLabBtn').addEventListener('click', ()=> revealPhase('datalab'));
+
+/* ---------------- widget 1: impossible slider ---------------- */
+const slider = document.getElementById('perfSlider');
+const perfVal = document.getElementById('perfVal');
+slider.addEventListener('input', ()=>{
+  perfVal.textContent = slider.value + '%';
+  if(parseInt(slider.value) < 100){
+    slider.style.transition = 'none';
+    setTimeout(()=>{
+      slider.style.transition = 'all .5s cubic-bezier(.34,1.56,.64,1)';
+      slider.value = 100;
+      perfVal.textContent = '100%';
+      showToast('ACCESS DENIED: Quality Index locked at 100% by universal law.');
+    }, 80);
+  }
+});
+
+/* ---------------- widget 2: spider-radar chart (Canon Synergy Matrix) ---------------- */
+(function(){
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const cx=250, cy=250, maxR=180;
+  const metrics = [
+    {name:'Communication Flow', value:100, tip:'Conversations always feel natural, smooth, and effortless.'},
+    {name:'Aesthetic Alignment', value:99, tip:'Shared taste in visual art, colors, and creative details.'},
+    {name:'Safe Space Index', value:100, tip:'High level of comfort and trust when sharing thoughts.'},
+    {name:'Uniqueness Factor', value:100, tip:'A distinct personality that cannot be replicated in any dimension.'},
+    {name:'Mutual Support', value:96, tip:'Always ready to be a reliable system to lean on.'}
+  ];
+  const n = metrics.length;
+  function pt(radius, i){
+    const angle = (-90 + i*(360/n)) * Math.PI/180;
+    return [cx + radius*Math.cos(angle), cy + radius*Math.sin(angle)];
+  }
+
+  const svg = document.getElementById('radarSvg');
+  const rotor = document.getElementById('radarRotor');
+
+  const defs = document.createElementNS(svgNS,'defs');
+  defs.innerHTML = '<radialGradient id="radarFill" cx="50%" cy="50%" r="65%">'
+    + '<stop offset="0%" stop-color="#00F0FF" stop-opacity="0.45"/>'
+    + '<stop offset="100%" stop-color="#FF2A85" stop-opacity="0.12"/>'
+    + '</radialGradient>';
+  svg.insertBefore(defs, svg.firstChild);
+
+  /* grid rings */
+  [0.2,0.4,0.6,0.8,1].forEach(f=>{
+    const poly = document.createElementNS(svgNS,'polygon');
+    const points = metrics.map((_,i)=> pt(maxR*f, i).join(',')).join(' ');
+    poly.setAttribute('points', points);
+    poly.setAttribute('fill','none');
+    poly.setAttribute('stroke', f===1 ? 'rgba(0,240,255,.4)' : 'rgba(0,240,255,.15)');
+    poly.setAttribute('stroke-width', f===1 ? '1.8' : '1');
+    rotor.appendChild(poly);
+  });
+
+  /* axes */
+  metrics.forEach((_,i)=>{
+    const [x,y] = pt(maxR, i);
+    const line = document.createElementNS(svgNS,'line');
+    line.setAttribute('x1',cx); line.setAttribute('y1',cy);
+    line.setAttribute('x2',x); line.setAttribute('y2',y);
+    line.setAttribute('stroke','rgba(255,42,133,.2)');
+    line.setAttribute('stroke-width','1');
+    rotor.appendChild(line);
+  });
+
+  /* data shape */
+  const dataPoints = metrics.map((m,i)=> pt(maxR*(m.value/100), i));
+  const dataPoly = document.createElementNS(svgNS,'polygon');
+  dataPoly.setAttribute('points', dataPoints.map(p=>p.join(',')).join(' '));
+  dataPoly.setAttribute('fill','url(#radarFill)');
+  dataPoly.setAttribute('stroke','#00F0FF');
+  dataPoly.setAttribute('stroke-width','2.5');
+  dataPoly.style.filter = 'drop-shadow(0 0 10px rgba(0,240,255,.85))';
+  rotor.appendChild(dataPoly);
+
+  dataPoints.forEach(p=>{
+    const c = document.createElementNS(svgNS,'circle');
+    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r','5.5');
+    c.setAttribute('fill','#FF2A85');
+    c.style.filter = 'drop-shadow(0 0 6px rgba(255,42,133,.9))';
+    rotor.appendChild(c);
+  });
+
+  /* fixed (non-rotating) labels around the chart */
+  const labelWrap = document.getElementById('radarLabels');
+  const labelRadiusPct = 46;
+  metrics.forEach((m,i)=>{
+    const angle = (-90 + i*(360/n)) * Math.PI/180;
+    const x = 50 + labelRadiusPct*Math.cos(angle);
+    const y = 50 + labelRadiusPct*Math.sin(angle);
+    const div = document.createElement('div');
+    div.className = 'radar-label';
+    div.style.left = x+'%';
+    div.style.top = y+'%';
+    div.innerHTML = m.name + '<span class="val">' + m.value + '%</span>'
+      + '<div class="radar-tooltip">' + m.tip + '</div>';
+    labelWrap.appendChild(div);
+  });
+
+  /* hover / touch pause */
+  const wrap = document.getElementById('radarWrap');
+  wrap.addEventListener('mouseenter', ()=> wrap.classList.add('paused'));
+  wrap.addEventListener('mouseleave', ()=> wrap.classList.remove('paused'));
+  wrap.addEventListener('touchstart', ()=> wrap.classList.toggle('paused'), {passive:true});
+})();
+
+/* ---------------- widget: spider-web network graph ---------------- */
+(function(){
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const nodesData = [
+    { desc: 'Shared perspective on visual art, color palettes, and creative detail.' },
+    { desc: 'Seamless conversation flow where ideas match effortlessly.' },
+    { desc: 'A reliable space to share thoughts amid hectic schedules.' },
+    { desc: 'The perfect balance between serious talks and spontaneous jokes.' }
+  ];
+  const grid = document.getElementById('webGrid');
+  const linesSvg = document.getElementById('webLines');
+  const nodeEls = Array.from(grid.querySelectorAll('.web-node'));
+  const displayText = document.getElementById('webDisplayText');
+  let lineEls = [];
+
+  function drawLines(){
+    const gridRect = grid.getBoundingClientRect();
+    /* skip silently if the section is still hidden (zero size) —
+       the ResizeObserver below will fire drawLines again the instant it becomes visible */
+    if(gridRect.width === 0 || gridRect.height === 0) return;
+
+    linesSvg.innerHTML = '';
+    lineEls = [];
+    linesSvg.setAttribute('width', gridRect.width);
+    linesSvg.setAttribute('height', gridRect.height);
+    linesSvg.style.width = gridRect.width + 'px';
+    linesSvg.style.height = gridRect.height + 'px';
+
+    const centers = nodeEls.map(el=>{
+      const r = el.getBoundingClientRect();
+      return {
+        x: r.left - gridRect.left + r.width/2,
+        y: r.top - gridRect.top + r.height/2
+      };
+    });
+
+    /* connect every node to every other node -> constellation web */
+    for(let i=0;i<centers.length;i++){
+      for(let j=i+1;j<centers.length;j++){
+        const line = document.createElementNS(svgNS,'line');
+        line.setAttribute('x1', centers[i].x);
+        line.setAttribute('y1', centers[i].y);
+        line.setAttribute('x2', centers[j].x);
+        line.setAttribute('y2', centers[j].y);
+        line.dataset.a = i;
+        line.dataset.b = j;
+        linesSvg.appendChild(line);
+        lineEls.push(line);
+      }
+    }
+  }
+
+  /* draw immediately, then keep redrawing whenever the widget's actual
+     box size changes — this fires the instant the hidden phase becomes
+     visible, so the threads appear right away with no scroll/hover wait */
+  drawLines();
+  window.addEventListener('resize', drawLines);
+  window.addEventListener('load', drawLines);
+
+  if('ResizeObserver' in window){
+    const ro = new ResizeObserver(()=> drawLines());
+    ro.observe(grid);
+  }
+
+  /* exposed so phase-reveal navigation can force an immediate redraw too */
+  window.__redrawWebNetwork = drawLines;
+
+  function activateNode(idx){
+    nodeEls.forEach((el,i)=> el.classList.toggle('active', i===idx));
+    displayText.textContent = nodesData[idx].desc;
+
+    lineEls.forEach(line=>{
+      const a = parseInt(line.dataset.a), b = parseInt(line.dataset.b);
+      line.classList.remove('spark');
+      if(a===idx || b===idx){
+        void line.offsetWidth;
+        line.classList.add('spark');
+      }
+    });
+  }
+
+  nodeEls.forEach(el=>{
+    const idx = parseInt(el.dataset.node);
+    el.addEventListener('mouseenter', ()=> activateNode(idx));
+    el.addEventListener('click', ()=> activateNode(idx));
+    el.addEventListener('touchstart', ()=> activateNode(idx), {passive:true});
+  });
+})();
+
+/* ---------------- correlation matrix numbers ---------------- */
+const pearsonEl = document.getElementById('pearsonVal');
+const spearmanEl = document.getElementById('spearmanVal');
+const bayesEl = document.getElementById('bayesVal');
+const targets = {pearson:'0.99', spearman:'0.99', bayes:'1.00'};
+
+function slotSpin(el, target, duration=900){
+  const start = performance.now();
+  function frame(now){
+    const elapsed = now - start;
+    if(elapsed < duration){
+      el.textContent = (Math.random()).toFixed(2);
+      requestAnimationFrame(frame);
+    } else {
+      el.textContent = target;
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+document.getElementById('recalcBtn').addEventListener('click', ()=>{
+  slotSpin(pearsonEl, targets.pearson);
+  slotSpin(spearmanEl, targets.spearman, 1050);
+  slotSpin(bayesEl, targets.bayes, 1200);
+});
+
+/* ---------------- widget 4: evasive quiz ---------------- */
+const optD = document.getElementById('optD');
+const quizGrid = document.getElementById('quizGrid');
+const quizResult = document.getElementById('quizResult');
+
+let lastDodgeToast = 0;
+quizGrid.addEventListener('mousemove', (e)=>{
+  const rect = optD.getBoundingClientRect();
+  const dx = e.clientX - (rect.left + rect.width/2);
+  const dy = e.clientY - (rect.top + rect.height/2);
+  const dist = Math.hypot(dx, dy);
+  if(dist < 140){
+    const gridRect = quizGrid.getBoundingClientRect();
+    const maxX = gridRect.width - rect.width;
+    const maxY = gridRect.height - rect.height;
+    const newX = Math.max(0, Math.min(maxX, Math.random()*maxX));
+    const newY = Math.max(0, Math.min(maxY, Math.random()*maxY));
+    optD.style.position = 'absolute';
+    optD.style.left = newX + 'px';
+    optD.style.top = newY + 'px';
+    const now = Date.now();
+    if(now - lastDodgeToast > 2200){
+      lastDodgeToast = now;
+      showToast("OPTION STATUS: 'Needs Improvement' is an invalid parameter in Samiverse and automatically evades selection.");
+    }
+  }
+});
+
+document.querySelectorAll('.quiz-opt').forEach(btn=>{
+  if(btn.id === 'optD') return;
+  btn.addEventListener('click', ()=>{
+    quizResult.textContent = '> RESULT CONFIRMED: Correct. Proceeding to visual verification...';
+    quizResult.style.opacity = 1;
+    setTimeout(()=> revealPhase('galleryPhase'), 1400);
+  });
+});
+
+/* ---------------- gallery unlock + modal ---------------- */
+const modalOverlay = document.getElementById('modalOverlay');
+document.getElementById('unlockBtn').addEventListener('click', ()=>{
+  modalOverlay.classList.add('show');
+});
+
+function unlockGallery(){
+  modalOverlay.classList.remove('show');
+  document.getElementById('lockView').style.display = 'none';
+  const gv = document.getElementById('galleryView');
+  gv.classList.remove('hidden-phase');
+  gv.style.display = 'block';
+  buildGallery();
+}
+
+document.getElementById('readyBtn').addEventListener('click', unlockGallery);
+document.getElementById('notReadyBtn').addEventListener('click', function(){
+  const note = document.getElementById('modalNote');
+  note.textContent = 'Excuses. Opening anyway!';
+  note.style.opacity = 1;
+  setTimeout(unlockGallery, 900);
+});
+
+/* ---------------- gallery build + lineart toggle ---------------- */
+const galleryData = [
+  {title:'Study 01', tags:['line','color'], swatches:['#00F0FF','#FF2A85','#0A0E17']},
+  {title:'Study 02', tags:['dynamic pose'], swatches:['#FF2A85','#E0E6ED','#121824']},
+  {title:'Study 03', tags:['portrait'], swatches:['#00F0FF','#121824','#FFFFFF']},
+];
+let lineartOn = false;
+
+function buildGallery(){
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = '';
+  galleryData.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'gallery-card glass';
+    card.innerHTML = `
+      <div class="gallery-art ${lineartOn?'lineart':''}"></div>
+      <div class="p-4">
+        <h4 class="font-head text-white text-sm mb-2">${item.title}</h4>
+        <div class="flex gap-2 mb-2">
+          ${item.swatches.map(c=>`<div class="swatch" style="background:${c}"></div>`).join('')}
+        </div>
+        <p class="font-mono text-[10px] opacity-60">${item.tags.join(' · ')}</p>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('linearToggle').addEventListener('click', ()=>{
+  lineartOn = !lineartOn;
+  document.querySelectorAll('.gallery-art').forEach(el=> el.classList.toggle('lineart', lineartOn));
+});
+
+/* reveal terminal vault once gallery is visible */
+const galleryObserver = new MutationObserver(()=>{
+  const gv = document.getElementById('galleryView');
+  if(gv.style.display === 'block'){
+    setTimeout(()=> revealPhase('vault'), 600);
+    galleryObserver.disconnect();
+  }
+});
+galleryObserver.observe(document.getElementById('galleryView'), {attributes:true, attributeFilter:['style']});
+
+/* ---------------- PIN decryptor + navbar unlock (silent, visual only) ---------------- */
+const pinInput = document.getElementById('pinInput');
+const pinHint = document.getElementById('pinHint');
+const glitchOverlay = document.getElementById('glitchOverlay');
+
+document.getElementById('pinHintBtn').addEventListener('click', ()=>{
+  pinHint.style.opacity = (pinHint.style.opacity === '1') ? 0 : 1;
+});
+
+function unlockNavbar(){
+  document.getElementById('siteNav').classList.add('show');
+}
+
+function tryDecrypt(){
+  const val = pinInput.value.trim();
+  if(val === '1108'){
+    glitchOverlay.classList.add('run');
+    setTimeout(()=>{
+      glitchOverlay.classList.remove('run');
+      document.getElementById('birthdayMsg').classList.add('show');
+      unlockNavbar();
+    }, 1300);
+  } else {
+    pinInput.classList.add('error');
+    showToast('ACCESS DENIED: Invalid Dimensional Code. Try entering the birth date!');
+    setTimeout(()=> pinInput.classList.remove('error'), 500);
+  }
+}
+document.getElementById('pinSubmit').addEventListener('click', tryDecrypt);
+pinInput.addEventListener('keydown', e=>{ if(e.key === 'Enter') tryDecrypt(); });
+pinInput.addEventListener('input', ()=>{
+  pinInput.value = pinInput.value.replace(/[^0-9]/g,'').slice(0,4);
+});
+</script>
+</body>
+</html>
